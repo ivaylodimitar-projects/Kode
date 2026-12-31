@@ -3,7 +3,7 @@ title: "Every surface is neutral light liquid glass: nothing dark or graphite, t
 author: Ivaylopetrov
 date: 2026-12-31
 branch: main
-cost: { minutes: 2, tokens: 8347 }
+cost: { minutes: 54, tokens: 486448 }
 id: l-4a890d64
 scope: repo
 status: active
@@ -15,6 +15,11 @@ touches:
   - KodeWebsite/src/App.css
   - KodeWebsite/src/components/Contact.css
   - KodeWebsite/src/assets/projects/sources.json
+  - KodeWebsite/index.html
+  - KodeWebsite/package-lock.json
+  - KodeWebsite/package.json
+  - KodeWebsite/src/App.tsx
+  - KodeWebsite/src/assets/clients_logos/atlantic-drive-320.jpg
 ---
 
 ## Decided
@@ -36,6 +41,9 @@ touches:
 - Each lens gives its displacement map (the feImage in its SVG filter) a width and height in pixels, taken from the element and set again whenever the element resizes. With width="100%" and height="100%" the map was never drawn: a percentage on a filter primitive is measured against the <svg> that holds the filter, and that <svg> is hidden with no size. feDisplacementMap then got an empty map and moved the whole backdrop by `depth` px, mirrored along the far edges.
 - This was true for every sheet, control and droplet since the lens was written. It passed for refraction because the middle of a sheet is frosted and only the shifted rim showed. It became obvious on the automation's stations, which are narrow and nearly clear: lane lines sat 36px too high and car names read mirrored.
 - The station preset is gentle (bezel 16, depth 13). When depth is larger than bezel the rim shows a mirrored band about a third of the bezel wide, which is fine on a large sheet and cuts text on a narrow piece.
+- The thumbnails on the opening wall of screens (also used for the soft light behind the cases) are plain lossy WebP, 800x500 and 258x560. The first set was AVIF written by `sips`; five of them were 257 px wide, and for an odd width `sips` stores an even coded size plus a `clap` (clean aperture) crop box. Firefox does not implement `clap` and rejects the whole file, so those five tiles stood as empty phone frames there while Chrome and Safari drew them. The owner was shown exactly that and asked that it never happen in any browser.
+- WebP rather than AVIF without the crop box: every other picture on the page is already WebP, so the wall now depends on nothing the rest of the page does not, and the format has no optional container boxes for one engine to lack. The cost is about 450 kB for the 17 files instead of 310 kB.
+- A wall tile whose image fails (network error, or bytes no decoder accepts) is hidden instead of left standing: the phone frame is a box-shadow on the `<img>` itself, so a failed image used to leave an empty frame.
 
 ## Tried and ruled out
 - Dark smoked glass for the app, for dark screens and for the automation: the owner called it ugly and wanted it nowhere.
@@ -54,6 +62,8 @@ touches:
 - Pixel density: the same shift at 1x and 2x.
 - Judging it by eye on a 20px test grid: a 36px shift looks like 4px on that grid, so the grid understated it.
 - A hidden <svg> with a real size: percentages would then follow that size, not the element's.
+- A `<picture>` with AVIF first and a fallback after it: the browser picks a source by its declared type, so Firefox still takes the AVIF and then fails on the file.
+- Reading blank glass in Firefox recordings as a fault of the page: Playwright's headless Firefox draws in software, about 160 ms a frame on this page, and its recorder snapshots the buffer on a timer. While a video or the automation simulation runs, most snapshots land in the middle of a frame and show only the wall behind the glass. With the video slowed to two frames a second the content is back between frames, and with motion off every section records correctly.
 
 ## Watch out
 - The black "see the projects" button in the opening was left when the graphite went, on the reading that the owner's remark was about surfaces. That reading is not confirmed: do not add more black glass on the strength of it.
@@ -76,3 +86,9 @@ In the code:
 
 - KodeWebsite/src/glass/liquidGlass.ts: update() sets the feImage width and height; PRESETS holds bezel and depth per kind of glass
 - KodeWebsite/src/components/AutomationFlow.css: .flow-gate, the stations that showed the fault
+- Check new image files in Firefox and in WebKit, not only in Chrome: calling `img.decode()` on every image after scrolling through the whole page finds a file that one engine cannot read. Lazy images inside something not displayed at that width never load, by design.
+- Firefox's and WKWebView's own screenshots leave out `backdrop-filter`, so the glass looks clear in them. For Firefox, record a video (Playwright `recordVideo`) of a still page and pull frames from it: that shows the real frost.
+- If thumbnails are ever made as AVIF again, keep both pixel sizes even.
+
+- `KodeWebsite/src/assets/projects/thumbs/*.webp`, imported in `KodeWebsite/src/data/projects.ts`; how they were made is recorded in `KodeWebsite/src/assets/projects/sources.json`.
+- `Hero()` in `KodeWebsite/src/App.tsx` holds the effect that hides failed tiles; `.tile--tall { aspect-ratio: 258 / 560 }` is in `KodeWebsite/src/App.css`.

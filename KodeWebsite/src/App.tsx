@@ -156,9 +156,24 @@ function Daylight() {
 
 /** The page opens on a wall of the real screens, with the first sheet of glass laid over it. */
 function Hero() {
+  const wallRef = useRef<HTMLDivElement>(null)
+
+  // A screen that does not arrive leaves the wall, instead of standing in it as an empty frame.
+  useEffect(() => {
+    const wallElement = wallRef.current
+    if (!wallElement) return
+    const drop = (image: HTMLImageElement) => { image.hidden = true }
+    // "error" does not bubble, so it is caught on its way down to the image.
+    const onError = (event: Event) => { if (event.target instanceof HTMLImageElement) drop(event.target) }
+    wallElement.addEventListener('error', onError, true)
+    // One that failed before this ran has already had its event.
+    wallElement.querySelectorAll('img').forEach((image) => { if (image.complete && image.naturalWidth === 0) drop(image) })
+    return () => wallElement.removeEventListener('error', onError, true)
+  }, [])
+
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-wall" aria-hidden="true">
+      <div ref={wallRef} className="hero-wall" aria-hidden="true">
         {wall.map((row, r) => (
           <div key={r} className="hero-row">
             {row.map((tile, i) => (
@@ -167,7 +182,7 @@ function Hero() {
                 className={`tile tile--${tile.shape}`}
                 src={tile.src}
                 alt=""
-                width={tile.shape === 'wide' ? 800 : 257}
+                width={tile.shape === 'wide' ? 800 : 258}
                 height={tile.shape === 'wide' ? 500 : 560}
                 decoding="async"
               />

@@ -63,10 +63,10 @@
 .hero-row:nth-child(1) { --shift: -5%; --drift: -7%; }
 .hero-row:nth-child(2) { --shift: 6%; --drift: 8%; }
 .hero-row:nth-child(3) { --shift: -11%; --drift: -6%; }
-.tile { flex: none; width: auto; max-width: none; height: 100%; border-radius: clamp(10px, 1.1vw, 16px); box-shadow: 0 0 0 1px rgba(15, 17, 21, .08), 0 22px 38px -24px rgba(18, 24, 38, .5); }
+.tile { flex: none; width: auto; max-width: none; height: 100%; object-fit: cover; border-radius: clamp(10px, 1.1vw, 16px); box-shadow: 0 0 0 1px rgba(15, 17, 21, .08), 0 22px 38px -24px rgba(18, 24, 38, .5); }
 .tile--wide { aspect-ratio: 16 / 10; }
 /* A phone screen gets the body of a phone. */
-.tile--tall { --bezel: clamp(3px, .35vw, 5px); aspect-ratio: 257 / 560; margin-inline: var(--bezel); border-radius: clamp(14px, 1.7vw, 26px); box-shadow: 0 0 0 var(--bezel) #0c0d10, 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, .3), 0 22px 38px -24px rgba(18, 24, 38, .55); }
+.tile--tall { --bezel: clamp(3px, .35vw, 5px); aspect-ratio: 258 / 560; margin-inline: var(--bezel); border-radius: clamp(14px, 1.7vw, 26px); box-shadow: 0 0 0 var(--bezel) #0c0d10, 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, .3), 0 22px 38px -24px rgba(18, 24, 38, .55); }
 .hero-inner { position: relative; }
 .hero-slab { width: min(100%, 790px); padding: clamp(26px, 3.8vw, 58px); }
 .hero h1 { font-size: clamp(2.9rem, 6.5vw, 6.1rem); letter-spacing: -.056em; line-height: .94; }

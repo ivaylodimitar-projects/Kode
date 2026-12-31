@@ -213,24 +213,24 @@
       "view": "The app's own icon: assets/images/karbg-icon.png from the Kar.bg Mobile app project, resized to 384 px. Unedited otherwise."
     },
     {
-      "file": "thumbs/kar-search.avif, thumbs/kar-listings.avif, thumbs/kar-listing.avif, thumbs/kar-dealers.avif, thumbs/bull-home.avif, thumbs/bull-auctions.avif, thumbs/bull-gallery.avif, thumbs/bull-quote.avif, thumbs/fashion-home.avif",
+      "file": "thumbs/kar-search.webp, thumbs/kar-listings.webp, thumbs/kar-listing.webp, thumbs/kar-dealers.webp, thumbs/bull-home.webp, thumbs/bull-auctions.webp, thumbs/bull-gallery.webp, thumbs/bull-quote.webp, thumbs/fashion-home.webp",
       "derivedFrom": "the desktop capture of the same name in screens/ (for example screens/kar-search-desktop.webp)",
       "madeOn": "2026-12-31",
-      "view": "The whole capture scaled down to 800x500 and saved as AVIF with sips. Not cropped or retouched.",
+      "view": "The whole capture scaled down to 800x500 with sips and saved as WebP (quality 0.8) in Chrome. Not cropped or retouched.",
       "use": "The wall of screens behind the first view, and the soft light behind each project's glass case (light screens only: a dark screen such as bull-home throws no light)."
     },
     {
-      "file": "thumbs/kar-search-phone.avif, thumbs/kar-listing-phone.avif, thumbs/bull-home-phone.avif",
+      "file": "thumbs/kar-search-phone.webp, thumbs/kar-listing-phone.webp, thumbs/bull-home-phone.webp",
       "derivedFrom": "screens/kar-search-mobile.webp, screens/kar-listing-mobile.webp, screens/bull-home-mobile.webp",
       "madeOn": "2026-12-31",
-      "view": "The whole phone capture scaled down to 258x560 and saved as AVIF with sips. Not cropped or retouched.",
+      "view": "The whole phone capture scaled down to 258x560 with sips and saved as WebP (quality 0.8) in Chrome. Not cropped or retouched.",
       "use": "The wall of screens behind the first view."
     },
     {
-      "file": "thumbs/app-hero.avif, thumbs/app-search.avif, thumbs/app-price.avif, thumbs/app-dealers.avif, thumbs/app-publish.avif",
+      "file": "thumbs/app-hero.webp, thumbs/app-search.webp, thumbs/app-price.webp, thumbs/app-dealers.webp, thumbs/app-publish.webp",
       "derivedFrom": "kar-app/hero.webp, kar-app/search.webp, kar-app/price.webp, kar-app/dealers.webp, kar-app/publish.webp (the first frame of each recording)",
       "madeOn": "2026-12-31",
-      "view": "The whole frame scaled down to 257x560 and saved as AVIF with sips. Not cropped or retouched.",
+      "view": "The whole frame scaled down to 258x560 with sips and saved as WebP (quality 0.8) in Chrome. Not cropped or retouched. WebP and even pixel sizes are deliberate: the first set was AVIF, and the five frames that were 257 px wide carried a crop box (clap) that Firefox cannot read, so they showed as empty frames there.",
       "use": "The wall of screens behind the first view."
     },
     {
