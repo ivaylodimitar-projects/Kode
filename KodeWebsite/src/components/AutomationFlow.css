@@ -1,0 +1,186 @@
+/*
+  The automation at work. Nothing here is a recording: example cars leave each
+  dealer's stock and pass three stations of glass, and what a station does shows
+  on the car when it comes out on the other side.
+
+  The cars keep an even pace, so place and time are the same thing: a station a
+  quarter of the way along a lane is passed a quarter of the way through the run.
+  The stations stand at 25%, 50% and 75%, and every keyframe below relies on it.
+*/
+.flow { container: flow / inline-size; margin-top: clamp(22px, 2.6vw, 36px); }
+.flow-stage {
+  --run: flow-run-x;
+  --heads: 176px; /* the column the dealers stand in */
+  --lane: 76px;
+  --gate: 88px; /* how wide a station is */
+  --legend: 40px; /* room above the stations for their names */
+  --roof: 46px; /* inside a station, above the first lane: its sign */
+  --floor: 28px; /* and below the last lane, so no car passes under the rounded end */
+  position: relative;
+  padding: calc(var(--legend) + var(--roof)) 0 var(--floor);
+}
+.flow-origin, .flow-gate-label { color: var(--ink-muted); font-size: .9375rem; font-weight: 500; letter-spacing: -.01em; line-height: 20px; white-space: nowrap; }
+.flow-origin { position: absolute; top: 8px; left: 0; }
+
+/* A lane: the dealer, then the line their cars travel */
+.flow-lanes { display: grid; }
+.flow-lane { display: grid; grid-template-columns: var(--heads) minmax(0, 1fr); align-items: center; height: var(--lane); }
+.flow-head { display: flex; min-width: 0; align-items: center; gap: 10px; font-size: 1rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+.flow-head img { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--hairline); }
+/* The Wincars logo is its name, drawn in white: it needs no caption, and on the glass it is shown in black. */
+.flow-head.client--wincars img { width: auto; height: 22px; border-radius: 0; box-shadow: none; filter: brightness(0); }
+.client--wincars span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.flow-track {
+  position: relative;
+  align-self: stretch;
+  container-type: size;
+  overflow: clip;
+  background: linear-gradient(var(--hairline), var(--hairline)) center / 100% 1px no-repeat;
+  /* Cars come into sight after the dealer and leave it before the edge of the case. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 90%, transparent);
+}
+
+/*
+  A car. Its place is its progress along the lane (--at, 0 to 1), which is also
+  how far into the run it starts: paused, the simulation is a still of itself.
+*/
+.flow-token { position: absolute; top: 50%; left: 0; translate: calc(var(--at) * 100cqw - 50%) -50%; }
+.flow-token-body { position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 13px 0 16px; border-radius: 999px; color: var(--ink-soft); font-size: 15px; font-weight: 500; letter-spacing: -.01em; line-height: 1; white-space: nowrap; }
+/*
+  Three skins, one over the other. As it leaves the stock a car is an outline
+  with nothing filled in; with its data it turns to glass; published, it is solid.
+*/
+.flow-skin { position: absolute; inset: 0; z-index: -1; border-radius: inherit; }
+.flow-skin--raw { border: 1px dashed rgba(15, 17, 21, .3); }
+.flow-skin--glass { opacity: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .14)); box-shadow: inset 0 1px 0 0 #ffffff, inset 0 0 0 1px rgba(255, 255, 255, .6), 0 0 0 1px rgba(15, 17, 21, .1), 0 8px 14px -12px rgba(18, 24, 38, .3); }
+.flow-skin--done { opacity: 0; background: #ffffff; box-shadow: 0 0 0 1px rgba(15, 17, 21, .1), 0 3px 6px -3px rgba(18, 24, 38, .3), 0 18px 28px -14px rgba(18, 24, 38, .55); }
+/* One mark per station, lit when the car has passed it. */
+.flow-marks { display: flex; gap: 6px; }
+.flow-marks svg { width: 14px; height: 14px; stroke-width: 2; opacity: .26; }
+
+/*
+  !important on purpose: the page switches every animation off for people who
+  asked for less motion (index.css). For them this one stands still until they
+  press play, and then it may run.
+*/
+.flow-token, .flow-token-body, .flow-skin, .flow-marks svg {
+  animation-duration: var(--dur) !important;
+  animation-delay: calc(var(--at) * var(--dur) * -1) !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+}
+.flow[data-run="false"] :is(.flow-token, .flow-token-body, .flow-skin, .flow-marks svg) { animation-play-state: paused !important; }
+.flow-token { animation-name: var(--run) !important; }
+.flow-token-body { animation-name: flow-stamp, flow-ink !important; }
+.flow-skin--raw { animation-name: flow-raw !important; }
+.flow-skin--glass { animation-name: flow-glass !important; }
+.flow-skin--done { animation-name: flow-done !important; }
+.flow-marks svg:nth-child(1) { animation-name: flow-mark-1 !important; }
+.flow-marks svg:nth-child(2) { animation-name: flow-mark-2 !important; }
+.flow-marks svg:nth-child(3) { animation-name: flow-mark-3 !important; }
+
+@keyframes flow-run-x { from { translate: -50% -50%; } to { translate: calc(100cqw - 50%) -50%; } }
+@keyframes flow-run-y { from { translate: -50% -50%; } to { translate: -50% calc(100cqh - 50%); } }
+/* Under each station the car takes the stamp. */
+@keyframes flow-stamp {
+  0%, 24.5%, 27.2%, 49.5%, 52.2%, 74.5%, 77.2%, 100% { scale: 1; }
+  25.4%, 50.4%, 75.4% { scale: 1.1; }
+}
+@keyframes flow-ink {
+  0%, 24.6% { color: var(--ink-soft); }
+  25.4%, 100% { color: var(--ink); }
+}
+@keyframes flow-raw { 0%, 24.4% { opacity: 1; } 25.6%, 100% { opacity: 0; } }
+@keyframes flow-glass { 0%, 24.4% { opacity: 0; } 25.6%, 74.4% { opacity: 1; } 75.6%, 100% { opacity: 0; } }
+@keyframes flow-done { 0%, 74.4% { opacity: 0; } 75.6%, 100% { opacity: 1; } }
+@keyframes flow-mark-1 { 0%, 24.4% { opacity: .26; } 25.6%, 100% { opacity: 1; } }
+@keyframes flow-mark-2 { 0%, 49.4% { opacity: .26; } 50.6%, 100% { opacity: 1; } }
+@keyframes flow-mark-3 { 0%, 74.4% { opacity: .26; } 75.6%, 100% { opacity: 1; } }
+
+/*
+  The stations: thick glass across every lane, so one station serves all
+  dealers. Unlike other glass on a sheet they keep a backdrop of their own: a
+  car passes behind them as a soft shape, bent at the rim where the browser can
+  refract, and comes out changed. The frost is light on purpose. Clear glass
+  breaks the car's name into fragments at the rim; heavy frost hides the car.
+*/
+.flow-gates { position: absolute; inset: var(--legend) 0 0 var(--heads); pointer-events: none; }
+.flow-gate:nth-child(1) { --at: .25; }
+.flow-gate:nth-child(2) { --at: .5; }
+.flow-gate:nth-child(3) { --at: .75; }
+.pane .flow-gate.glass {
+  --frost: 3px;
+  --g-a: rgba(255, 255, 255, .3);
+  --g-b: rgba(255, 255, 255, .06);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--at) * 100%);
+  width: var(--gate);
+  margin-left: calc(var(--gate) / -2);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(var(--frost)) saturate(1.5);
+  backdrop-filter: blur(var(--frost)) var(--lens, ) saturate(1.5);
+  box-shadow:
+    inset 0 1.5px 0 0 #ffffff,
+    inset 0 0 0 1px rgba(255, 255, 255, .7),
+    inset 0 22px 28px -22px rgba(255, 255, 255, .8),
+    inset 0 -24px 28px -24px rgba(18, 24, 38, .18),
+    0 0 0 1px rgba(15, 17, 21, .09),
+    0 3px 7px -3px rgba(18, 24, 38, .22),
+    0 26px 44px -24px rgba(18, 24, 38, .48);
+}
+[data-refract] .pane .flow-gate.glass { --frost: 2px; }
+.flow-gate > svg { position: absolute; top: 14px; left: 50%; width: 20px; height: 20px; margin-left: -10px; }
+.flow-gate-label { position: absolute; bottom: calc(100% + 12px); left: 50%; translate: -50% 0; }
+
+/* Under the simulation: its switch, what it is, and where to go from here */
+.flow-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: clamp(16px, 1.8vw, 24px); }
+.flow-caption { flex: 1 1 240px; color: var(--ink-soft); font-size: .9375rem; line-height: 1.45; }
+
+/* A narrower case: the same lanes, a size down. */
+@container flow (max-width: 1040px) {
+  .flow-stage { --heads: 148px; --lane: 68px; --gate: 68px; }
+  .flow-head { gap: 8px; font-size: .9375rem; }
+  .flow-head img { width: 36px; height: 36px; }
+  .flow-head.client--wincars img { height: 19px; }
+  .flow-token-body { gap: 8px; height: 38px; padding: 0 11px 0 13px; font-size: 13.5px; }
+  .flow-marks { gap: 5px; }
+  .flow-marks svg { width: 13px; height: 13px; }
+}
+/* Too narrow for lanes side to side: the dealers stand in a row and their cars travel down. */
+@container flow (max-width: 760px) {
+  .flow-stage { --run: flow-run-y; --heads: 78px; --gate: 46px; --length: 430px; max-width: 520px; margin-inline: auto; padding: 0; }
+  .flow-origin { display: none; }
+  .flow-lanes { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .flow-lane { grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--heads) var(--length); height: auto; }
+  .flow-head { flex-direction: column; justify-content: center; gap: 6px; font-size: .75rem; text-align: center; }
+  .flow-head img { width: 38px; height: 38px; }
+  .flow-head.client--wincars img { height: 16px; }
+  .flow-track {
+    background-size: 1px 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 7%, #000 90%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 7%, #000 90%, transparent);
+  }
+  .flow-token { top: 0; left: 50%; translate: -50% calc(var(--at) * 100cqh - 50%); }
+  .flow-token-body { flex-direction: column; gap: 5px; height: auto; padding: 7px 11px 8px; border-radius: 15px; font-size: 12.5px; }
+  .flow-marks svg { width: 12px; height: 12px; }
+  .flow-gates { inset: var(--heads) 0 0; }
+  /*
+    Laid flat, a station carries its name inside, so the glass is nearly white:
+    the name has to read over the cars even where the browser cannot frost them
+    (Chrome does not, for glass that lies on a pane with a backdrop of its own).
+  */
+  [data-refract] .pane .flow-gate.glass { --frost: 6px; }
+  .pane .flow-gate.glass { --frost: 6px; --g-a: rgba(255, 255, 255, .94); --g-b: rgba(255, 255, 255, .8); top: calc(var(--at) * 100%); bottom: auto; left: 0; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: var(--gate); margin: calc(var(--gate) / -2) 0 0; }
+  .flow-gate > svg { position: static; width: 17px; height: 17px; margin: 0; }
+  .flow-gate-label { position: static; translate: none; color: var(--ink); font-size: .8125rem; }
+}
+@media (max-width: 760px) {
+  .flow-foot .btn { width: 100%; }
+}
+/* With transparency reduced, a station is a tunnel: cars go in and come out changed. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .pane .flow-gate.glass { --g-a: #ffffff; --g-b: #f1f3f6; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

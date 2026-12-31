@@ -1,0 +1,292 @@
+/*
+  Liquid glass: the material the whole site is made of.
+
+  .glass          — a piece of glass: a veil, the lit rim, the shadow it casts
+  .pane           — a large sheet of it; every block of content sits on one.
+                    Where the browser can refract, its rim stays clear and bends
+                    the page, and only the middle is frosted (layers from Sheet.tsx)
+  .glass--tint    — the primary action: black glass, or white glass on the logo's colour
+  .glass--brand   — glass in the colour of the logo: only what starts a conversation
+  .pane--brand    — the sheet that holds the contact details, in the same colour
+  .glass--lens    — the clear droplet that marks a choice inside a bar
+  [data-lens]     — bends the backdrop along the rim (Chromium; set from liquidGlass.ts)
+  [data-glint]    — the rim catches the pointer
+
+  The frost comes before the lens in backdrop-filter on purpose: Chrome drops
+  both the blur and the bending when a blur() follows the url() filter.
+*/
+.glass {
+  --frost: 8px;
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--g-a), var(--g-b));
+  -webkit-backdrop-filter: blur(var(--frost)) saturate(var(--g-sat)) brightness(var(--g-dim, 1));
+  backdrop-filter: blur(var(--frost)) var(--lens, ) saturate(var(--g-sat)) brightness(var(--g-dim, 1));
+  box-shadow:
+    inset 0 1px 0 0 var(--g-rim),
+    inset 0 -10px 14px -12px var(--g-shade),
+    0 0 0 1px var(--g-line),
+    0 14px 30px -16px var(--g-drop);
+  transition: box-shadow .3s ease;
+}
+
+/* A sheet: thicker, more frosted, lit from above, and lifted well off the wall. */
+.pane {
+  --frost: 26px;
+  border-radius: var(--r-pane);
+  background: linear-gradient(180deg, var(--p-a), var(--p-b));
+  box-shadow:
+    inset 0 1.5px 0 0 var(--g-rim),
+    inset 0 0 0 1px var(--pane-edge),
+    inset 0 16px 26px -20px var(--pane-glow),
+    inset 0 -20px 28px -24px var(--g-shade),
+    0 1px 0 0 var(--pane-caustic),
+    0 0 0 1px var(--g-line),
+    0 3px 7px -3px var(--g-shade),
+    0 46px 84px -46px var(--g-drop);
+}
+/*
+  Glass that lies on a pane has nothing of its own to blur: the pane is already
+  the backdrop. It keeps its veil, rim and shadow, and costs no filter.
+*/
+.pane .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/*
+  Where liquidGlass.ts can refract, it marks the page root with data-refract and
+  a sheet is built from two layers instead. The lower one bends the page and
+  leaves it sharp; the upper one frosts it, fading out towards the rim so the
+  bent edge shows through.
+*/
+.sheet-lens, .sheet-frost { position: absolute; inset: 0; z-index: -1; display: none; border-radius: inherit; pointer-events: none; }
+[data-refract] .pane { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-refract] .pane > .sheet-lens, [data-refract] .pane > .sheet-frost { display: block; }
+.sheet-lens {
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.3);
+  backdrop-filter: blur(1.5px) var(--lens, ) saturate(1.3);
+}
+.sheet-frost {
+  --feather: 26px;
+  --edge: rgba(0, 0, 0, .2);
+  background: linear-gradient(180deg, var(--p-a), var(--p-b));
+  -webkit-backdrop-filter: blur(var(--frost)) saturate(var(--g-sat));
+  backdrop-filter: blur(var(--frost)) saturate(var(--g-sat));
+  -webkit-mask-image:
+    linear-gradient(90deg, var(--edge) 0, #000 var(--feather), #000 calc(100% - var(--feather)), var(--edge) 100%),
+    linear-gradient(180deg, var(--edge) 0, #000 var(--feather), #000 calc(100% - var(--feather)), var(--edge) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, var(--edge) 0, #000 var(--feather), #000 calc(100% - var(--feather)), var(--edge) 100%),
+    linear-gradient(180deg, var(--edge) 0, #000 var(--feather), #000 calc(100% - var(--feather)), var(--edge) 100%);
+  mask-composite: intersect;
+}
+/* Dyed glass keeps most of its colour at the rim: a clear edge would read as a glow around it. */
+.pane[data-tone="dark"] > .sheet-frost { --feather: 22px; --edge: rgba(0, 0, 0, .62); }
+
+.glass--tint {
+  --g-a: rgba(36, 38, 44, .9);
+  --g-b: rgba(10, 11, 14, .96);
+  --g-rim: rgba(255, 255, 255, .42);
+  --g-rim-far: rgba(255, 255, 255, .14);
+  --g-line: rgba(0, 0, 0, .4);
+  --g-shade: rgba(0, 0, 0, .35);
+  --g-drop: rgba(10, 12, 20, .5);
+  --g-dim: 1;
+  --ink: #ffffff;
+  --focus: #0f1115;
+}
+[data-tone="dark"] .glass--tint, .glass--tint[data-tone="dark"] {
+  --g-a: rgba(255, 255, 255, .97);
+  --g-b: rgba(230, 233, 238, .93);
+  --g-rim: rgba(255, 255, 255, 1);
+  --g-rim-far: rgba(255, 255, 255, .5);
+  --g-line: rgba(0, 0, 0, .2);
+  --g-shade: rgba(18, 24, 38, .2);
+  --g-drop: rgba(0, 0, 0, .5);
+  --ink: #0f1115;
+  --focus: #ffffff;
+}
+/*
+  The colour of the logo is kept for one thing: whatever starts a conversation
+  with Kode. Nothing else on the page is dyed.
+*/
+.glass--brand {
+  --g-a: rgba(7, 98, 90, .94);
+  --g-b: rgba(3, 76, 70, .98);
+  --g-rim: rgba(255, 255, 255, .5);
+  --g-rim-far: rgba(255, 255, 255, .18);
+  --g-line: rgba(2, 44, 40, .5);
+  --g-shade: rgba(0, 24, 22, .32);
+  --g-drop: rgba(3, 80, 74, .52);
+  --g-dim: 1;
+  --ink: #ffffff;
+  --focus: var(--brand);
+}
+[data-tone="dark"] .glass--brand, .glass--brand[data-tone="dark"] {
+  --g-a: rgba(15, 130, 120, .95);
+  --g-b: rgba(6, 98, 90, .97);
+  --g-drop: rgba(0, 0, 0, .5);
+  --focus: #ffffff;
+}
+.pane--brand {
+  --p-a: rgba(6, 94, 86, .86);
+  --p-b: rgba(3, 70, 64, .95);
+  --ink-muted: #d2e5e1;
+  --ink-soft: #aecbc5;
+  --g-drop: rgba(3, 60, 55, .6);
+}
+/* The droplet has no frost of its own: what lies under it only bends at the rim. */
+.glass--lens {
+  --frost: 0px;
+  --g-a: var(--g-lens-a);
+  --g-b: var(--g-lens-b);
+  --g-sat: 1.2;
+  --g-dim: 1;
+}
+/*
+  Glass that floats over the page meets every kind of backdrop. Light glass gets
+  a denser veil and reads anywhere; over the sheet in the logo's colour it turns
+  clear and dims whatever bright thing passes beneath it.
+*/
+[data-adaptive].glass, [data-adaptive] .lensbar-plate { --frost: 9px; }
+[data-adaptive][data-tone="light"] { --g-a: rgba(255, 255, 255, .8); --g-b: rgba(255, 255, 255, .58); }
+[data-adaptive][data-tone="dark"] { --g-dim: .8; }
+
+/* The lit rim: bright where the light lands, faint where it leaves. */
+.glass::before, .glass[data-glint]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.glass::before {
+  background: linear-gradient(150deg, var(--g-rim) 0%, transparent 32%, transparent 66%, var(--g-rim-far) 100%);
+}
+.pane::before { padding: 1.5px; }
+.glass[data-glint]::after {
+  padding: 1.5px;
+  background: radial-gradient(var(--glint, 140px) circle at var(--gx, -300px) var(--gy, -300px), #fff, transparent 70%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.pane[data-glint]::after { --glint: 420px; padding: 2px; }
+.glass[data-glint]:hover::after { opacity: .9; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition: transform .35s var(--spring), box-shadow .3s ease;
+}
+.btn svg { width: 17px; height: 17px; }
+.btn:hover { transform: scale(1.035); }
+.btn:active { transform: scale(.97); transition-duration: .12s; }
+
+/*
+  A bar of choices with a droplet resting on the current one.
+  Markup comes from LensBar.tsx; the droplet is moved from script.
+*/
+.lensbar {
+  --bar-h: 52px;
+  --bar-pad: 5px;
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: 999px;
+}
+.lensbar-plate { position: absolute; inset: 0; border-radius: inherit; }
+.lensbar-track {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  padding: var(--bar-pad);
+  border-radius: inherit;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.lensbar-track::-webkit-scrollbar { display: none; }
+.lensbar-items { display: flex; flex: none; gap: 2px; }
+.lensbar-item {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--bar-h) - 2 * var(--bar-pad));
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color .25s ease;
+}
+.lensbar-item:hover, .lensbar-item[aria-current="true"], .lensbar-item[aria-selected="true"], .lensbar-item[aria-pressed="true"] { color: var(--ink); }
+.lensbar-item:focus-visible { outline-offset: -2px; border-radius: 999px; }
+/* The droplet lies under the labels and over the bar: it bends what is behind the bar, never the words. */
+.lensbar-lens {
+  position: absolute;
+  z-index: 1;
+  top: var(--bar-pad);
+  left: 0;
+  width: var(--lens-w, 0px);
+  height: calc(var(--bar-h) - 2 * var(--bar-pad));
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(var(--lens-x, 0px), 0, 0);
+  transition: transform .62s var(--spring), width .62s var(--spring);
+}
+.lensbar[data-lens-on="true"] .lensbar-lens { visibility: visible; }
+.lensbar-lens > span { display: block; width: 100%; height: 100%; border-radius: 999px; }
+
+/* A surface that changes tone carries its ink and its glass across, instead of snapping. */
+[data-tone] {
+  transition: --ink .45s ease, --ink-muted .45s ease, --ink-soft .45s ease, --p-a .45s ease, --p-b .45s ease, --g-a .45s ease, --g-b .45s ease, box-shadow .45s ease;
+}
+
+/* People who ask for less transparency or more contrast get solid surfaces. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass, .sheet-frost { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass { --g-a: #ffffff; --g-b: #ffffff; --p-a: #f4f5f7; --p-b: #f4f5f7; }
+  /* On the logo's colour, and floating over it, glass stays in its family, a step lighter. */
+  [data-tone="dark"] .glass, .glass[data-tone="dark"] { --g-a: #0d6b62; --g-b: #0d6b62; --p-a: var(--brand); --p-b: var(--brand); }
+  .glass--lens, [data-tone="dark"] .glass--lens { --g-a: transparent; --g-b: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
+  .glass--tint { --g-a: #0f1115; --g-b: #0f1115; }
+  [data-tone="dark"] .glass--tint, .glass--tint[data-tone="dark"] { --g-a: #ffffff; --g-b: #ffffff; }
+  .glass--brand, [data-tone="dark"] .glass--brand, .glass--brand[data-tone="dark"] { --g-a: var(--brand); --g-b: var(--brand); }
+  /* Glass that floats over the page is solid too. */
+  [data-adaptive][data-tone="light"] { --g-a: #ffffff; --g-b: #ffffff; }
+  [data-refract] .pane > .sheet-lens { display: none; }
+  .sheet-frost { -webkit-mask-image: none; mask-image: none; }
+}
+@media (prefers-contrast: more) {
+  .glass { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .glass::before, .glass[data-glint]::after { content: none; }
+}
+@media print {
+  .glass, .sheet-frost, .sheet-lens { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass { box-shadow: inset 0 0 0 1px var(--hairline); }
+  .glass::before, .glass[data-glint]::after { content: none; }
+}

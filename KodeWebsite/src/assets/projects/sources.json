@@ -64,6 +64,183 @@
       "view": "Unmodified original inline SVG extracted from the official website's header-logo element.",
       "viewBox": "0 0 203 48",
       "appearance": "White WINCARS wordmark on a transparent background; suitable for dark panels."
+    },
+    {
+      "file": "screens/kar-search-desktop.webp",
+      "url": "https://www.kar.bg/",
+      "capturedOn": "2026-12-31",
+      "viewport": "1440x900 at 2x (2880x1800 px)",
+      "view": "Homepage: vehicle search and filters",
+      "facts": "Category, make, model, location, year, fuel, transmission and price filters.",
+      "note": "Captured with the site's seasonal theme request (/api/site-theme/) blocked, so the page shows its year-round look and not the temporary holiday decoration. Nothing was edited afterwards."
+    },
+    {
+      "file": "screens/kar-search-mobile.webp",
+      "url": "https://www.kar.bg/",
+      "capturedOn": "2026-12-31",
+      "viewport": "390x844 at 3x (1170x2532 px), iPhone user agent",
+      "view": "Homepage on a phone: vehicle search and filters",
+      "note": "Captured with the site's seasonal theme request (/api/site-theme/) blocked, so the page shows its year-round look and not the temporary holiday decoration. Nothing was edited afterwards. The site's prompts to continue in the app were answered with 'continue on the site' and its app promotion was closed."
+    },
+    {
+      "file": "screens/kar-listings-desktop.webp",
+      "url": "https://www.kar.bg/",
+      "capturedOn": "2026-12-31",
+      "viewport": "1440x900 at 2x (2880x1800 px)",
+      "view": "Homepage scrolled to the latest listings",
+      "facts": "Listing cards with photo, model, year, price and mileage. Listings and prices are a snapshot of that day.",
+      "note": "Captured with the site's seasonal theme request (/api/site-theme/) blocked, so the page shows its year-round look and not the temporary holiday decoration. Nothing was edited afterwards."
+    },
+    {
+      "file": "screens/kar-listings-mobile.webp",
+      "url": "https://www.kar.bg/",
+      "capturedOn": "2026-12-31",
+      "viewport": "390x844 at 3x (1170x2532 px), iPhone user agent",
+      "view": "Homepage on a phone, scrolled to the latest listings",
+      "note": "Captured with the site's seasonal theme request (/api/site-theme/) blocked, so the page shows its year-round look and not the temporary holiday decoration. Nothing was edited afterwards. The site's prompts to continue in the app were answered with 'continue on the site' and its app promotion was closed."
+    },
+    {
+      "file": "screens/kar-listing-desktop.webp",
+      "url": "https://www.kar.bg/details/obiava-13163-audi-q5",
+      "capturedOn": "2026-12-31",
+      "viewport": "1440x900 at 2x (2880x1800 px)",
+      "view": "A listing page: gallery, price, indicative leasing and seller contact",
+      "facts": "A public listing as it stood that day; the phone number is masked by the site itself.",
+      "note": "Captured with the site's seasonal theme request (/api/site-theme/) blocked, so the page shows its year-round look and not the temporary holiday decoration. Nothing was edited afterwards."
+    },
+    {
+      "file": "screens/kar-listing-mobile.webp",
+      "url": "https://www.kar.bg/details/obiava-13163-audi-q5",
+      "capturedOn": "2026-12-31",
+      "viewport": "390x844 at 3x (1170x2532 px), iPhone user agent",
+      "view": "The same listing page on a phone",
+      "note": "Captured with the site's seasonal theme request (/api/site-theme/) blocked, so the page shows its year-round look and not the temporary holiday decoration. Nothing was edited afterwards. The site's prompts to continue in the app were answered with 'continue on the site' and its app promotion was closed."
+    },
+    {
+      "file": "screens/kar-dealers-desktop.webp",
+      "url": "https://www.kar.bg/dealers",
+      "capturedOn": "2026-12-31",
+      "viewport": "1440x900 at 2x (2880x1800 px)",
+      "view": "Dealers directory",
+      "facts": "Dealer profiles with their most viewed listing.",
+      "note": "Captured with the site's seasonal theme request (/api/site-theme/) blocked, so the page shows its year-round look and not the temporary holiday decoration. Nothing was edited afterwards."
+    },
+    {
+      "file": "screens/kar-dealers-mobile.webp",
+      "url": "https://www.kar.bg/dealers",
+      "capturedOn": "2026-12-31",
+      "viewport": "390x844 at 3x (1170x2532 px), iPhone user agent",
+      "view": "Dealers directory on a phone",
+      "note": "Captured with the site's seasonal theme request (/api/site-theme/) blocked, so the page shows its year-round look and not the temporary holiday decoration. Nothing was edited afterwards. The site's prompts to continue in the app were answered with 'continue on the site' and its app promotion was closed."
+    },
+    {
+      "file": "screens/bull-home-desktop.webp",
+      "url": "https://bullimport.bg/",
+      "capturedOn": "2026-12-31",
+      "viewport": "1440x900 at 2x (2880x1800 px)",
+      "view": "Homepage: import plans and prices"
+    },
+    {
+      "file": "screens/bull-home-mobile.webp",
+      "url": "https://bullimport.bg/",
+      "capturedOn": "2026-12-31",
+      "viewport": "390x844 at 3x (1170x2532 px), iPhone user agent",
+      "view": "Homepage on a phone"
+    },
+    {
+      "file": "screens/bull-auctions-desktop.webp",
+      "url": "https://bullimport.bg/auctions",
+      "capturedOn": "2026-12-31",
+      "viewport": "1440x900 at 2x (2880x1800 px)",
+      "view": "Auctions: filters, status and listings",
+      "facts": "Auction counts and vehicles are a snapshot of that day."
+    },
+    {
+      "file": "screens/bull-auctions-mobile.webp",
+      "url": "https://bullimport.bg/auctions",
+      "capturedOn": "2026-12-31",
+      "viewport": "390x844 at 3x (1170x2532 px), iPhone user agent",
+      "view": "Auctions on a phone"
+    },
+    {
+      "file": "screens/bull-gallery-desktop.webp",
+      "url": "https://bullimport.bg/gallery",
+      "capturedOn": "2026-12-31",
+      "viewport": "1440x900 at 2x (2880x1800 px)",
+      "view": "Gallery of delivered vehicles"
+    },
+    {
+      "file": "screens/bull-gallery-mobile.webp",
+      "url": "https://bullimport.bg/gallery",
+      "capturedOn": "2026-12-31",
+      "viewport": "390x844 at 3x (1170x2532 px), iPhone user agent",
+      "view": "Gallery of delivered vehicles on a phone"
+    },
+    {
+      "file": "screens/bull-quote-desktop.webp",
+      "url": "https://bullimport.bg/#quote",
+      "capturedOn": "2026-12-31",
+      "viewport": "1440x900 at 2x (2880x1800 px)",
+      "view": "Homepage scrolled to the vehicle request form"
+    },
+    {
+      "file": "screens/bull-quote-mobile.webp",
+      "url": "https://bullimport.bg/#quote",
+      "capturedOn": "2026-12-31",
+      "viewport": "390x844 at 3x (1170x2532 px), iPhone user agent",
+      "view": "The vehicle request form on a phone"
+    },
+    {
+      "file": "screens/fashion-home-desktop.jpg",
+      "derivedFrom": "ds-fashion.jpg",
+      "view": "Homepage collection hero",
+      "note": "The earlier capture cropped to 1420x888 from its top-left corner, which leaves out the browser scrollbar. Nothing else was changed. No new capture was possible on 2026-12-31: dsfashion.shop answered HTTP 402 (store unavailable), which is also why the showcase does not link to it."
+    },
+    {
+      "file": "kar-app/hero.mp4, kar-app/search.mp4, kar-app/price.mp4, kar-app/dealers.mp4, kar-app/publish.mp4",
+      "url": "https://www.kar.bg/mobilno-prilozhenie",
+      "downloadedOn": "2026-12-31",
+      "view": "Kar.bg's own screen recordings of the mobile app (600x1304), published on its app page under /app-landing/video/. Unedited.",
+      "facts": "Feed, search, price history, dealers and publishing a listing, as shown on the public app page."
+    },
+    {
+      "file": "kar-app/hero.webp, kar-app/search.webp, kar-app/price.webp, kar-app/dealers.webp, kar-app/publish.webp",
+      "derivedFrom": "the recordings above",
+      "view": "The first frame of each recording, exported at 600x1304 and shown before the recording plays."
+    },
+    {
+      "file": "kar-bg-app-icon.jpg",
+      "view": "The app's own icon: assets/images/karbg-icon.png from the Kar.bg Mobile app project, resized to 384 px. Unedited otherwise."
+    },
+    {
+      "file": "thumbs/kar-search.avif, thumbs/kar-listings.avif, thumbs/kar-listing.avif, thumbs/kar-dealers.avif, thumbs/bull-home.avif, thumbs/bull-auctions.avif, thumbs/bull-gallery.avif, thumbs/bull-quote.avif, thumbs/fashion-home.avif",
+      "derivedFrom": "the desktop capture of the same name in screens/ (for example screens/kar-search-desktop.webp)",
+      "madeOn": "2026-12-31",
+      "view": "The whole capture scaled down to 800x500 and saved as AVIF with sips. Not cropped or retouched.",
+      "use": "The wall of screens behind the first view, and the soft light behind each project's glass case (light screens only: a dark screen such as bull-home throws no light)."
+    },
+    {
+      "file": "thumbs/kar-search-phone.avif, thumbs/kar-listing-phone.avif, thumbs/bull-home-phone.avif",
+      "derivedFrom": "screens/kar-search-mobile.webp, screens/kar-listing-mobile.webp, screens/bull-home-mobile.webp",
+      "madeOn": "2026-12-31",
+      "view": "The whole phone capture scaled down to 258x560 and saved as AVIF with sips. Not cropped or retouched.",
+      "use": "The wall of screens behind the first view."
+    },
+    {
+      "file": "thumbs/app-hero.avif, thumbs/app-search.avif, thumbs/app-price.avif, thumbs/app-dealers.avif, thumbs/app-publish.avif",
+      "derivedFrom": "kar-app/hero.webp, kar-app/search.webp, kar-app/price.webp, kar-app/dealers.webp, kar-app/publish.webp (the first frame of each recording)",
+      "madeOn": "2026-12-31",
+      "view": "The whole frame scaled down to 257x560 and saved as AVIF with sips. Not cropped or retouched.",
+      "use": "The wall of screens behind the first view."
+    },
+    {
+      "file": "(links, no file)",
+      "url": "https://www.kar.bg/mobilno-prilozhenie",
+      "view": "The App Store and Google Play addresses used in the showcase are the ones Kar.bg links to on its app page.",
+      "links": [
+        "https://apps.apple.com/bg/app/kar-bg/id6817752571",
+        "https://play.google.com/store/apps/details?id=kar.bg.app"
+      ]
     }
   ]
 }

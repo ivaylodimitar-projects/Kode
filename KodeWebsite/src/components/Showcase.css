@@ -1,0 +1,172 @@
+/*
+  The showcase: every project in a case of glass, lit from behind by its own
+  screens. What is inside the cases is the real product.
+*/
+.showcase { padding-block: clamp(64px, 8vw, 120px) clamp(48px, 6vw, 88px); }
+.showcase-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 14px clamp(24px, 5vw, 80px); margin-bottom: clamp(32px, 4.4vw, 64px); }
+.showcase-head p { max-width: 42ch; justify-self: end; color: var(--ink-muted); font-size: 1.0625rem; }
+
+.exhibits { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(64px, 8vw, 120px) clamp(16px, 2vw, 28px); }
+.exhibit { position: relative; z-index: 0; grid-column: 1 / -1; min-width: 0; scroll-margin-top: 92px; }
+
+/* The light behind a case. The pane in front blurs it once more, so the screen reads as colour, not as a picture. */
+.exhibit-glow { position: absolute; z-index: -1; inset: -3% -2.5%; filter: blur(46px) saturate(1.9); opacity: .9; pointer-events: none; }
+.exhibit-glow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+.exhibit-glow img.is-on { opacity: 1; }
+
+/* A case */
+.case { padding: var(--pane-pad); }
+.case h3 { display: flex; align-items: center; gap: .3em; font-size: clamp(2rem, 3.1vw, 2.85rem); letter-spacing: -.045em; line-height: 1; }
+.case h3 img { width: 1.08em; height: 1.08em; border-radius: 23%; box-shadow: 0 0 0 1px var(--hairline); }
+.case-category { margin-top: 10px; color: var(--ink-soft); font-size: .9375rem; line-height: 1.35; }
+.case-headline { margin-top: clamp(18px, 2vw, 28px); font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.22; }
+.case-text { margin-top: 12px; color: var(--ink-muted); font-size: 1rem; line-height: 1.6; }
+.case-actions { margin-top: auto; padding-top: 28px; }
+.exhibit-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* A website: its story beside its screens, all of it in view at once */
+.case--site { display: grid; grid-template-columns: minmax(250px, 24fr) minmax(0, 66fr); gap: clamp(20px, 2.6vw, 40px); }
+.case--site .case-info { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(8px, 1.2vw, 16px) 0 clamp(4px, .6vw, 10px) clamp(6px, 1vw, 14px); }
+.case--flip { grid-template-columns: minmax(0, 66fr) minmax(250px, 24fr); }
+.case--flip .case-info { order: 2; padding-inline: 0 clamp(6px, 1vw, 14px); }
+.case-stage { display: flex; min-width: 0; flex-direction: column; gap: 14px; }
+.view-tabs { align-self: flex-start; }
+
+.screen-wrap { position: relative; }
+.screen { display: grid; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-inset); background: rgba(127, 132, 142, .18); box-shadow: 0 0 0 1px var(--hairline), 0 30px 54px -36px rgba(18, 24, 38, .55); }
+.screen picture { grid-area: 1 / 1; min-height: 0; opacity: 0; transition: opacity .45s ease; }
+.screen picture.is-active { opacity: 1; }
+.screen img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+/* The same page on a phone, standing in front of the screen and out over the edge of the case */
+.screen-phone {
+  --bezel: clamp(4px, .45vw, 6px);
+  position: absolute;
+  right: calc(-1 * var(--pane-pad) - 10px);
+  bottom: calc(-1 * var(--pane-pad) - 22px);
+  display: grid;
+  width: clamp(118px, 17.5%, 184px);
+  aspect-ratio: 390 / 844;
+  overflow: hidden;
+  border-radius: clamp(18px, 2.1vw, 30px);
+  background: #0c0d10;
+  box-shadow: 0 0 0 var(--bezel) #0c0d10, 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, .28), 0 30px 54px -24px rgba(12, 14, 22, .7);
+  transition: opacity .35s ease, transform .5s var(--ease-out);
+}
+.case--flip .screen-phone { right: auto; left: calc(-1 * var(--pane-pad) - 10px); }
+.screen-phone.is-away { opacity: 0; transform: translateY(16px); }
+.screen-phone img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: 0; transition: opacity .45s ease; }
+.screen-phone img.is-active { opacity: 1; }
+
+/* The app: its recordings side by side, one playing at a time */
+.exhibit--app { padding-bottom: 46px; }
+.case--app { padding-bottom: 0; }
+.case-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 14px clamp(24px, 5vw, 80px); padding: clamp(8px, 1.2vw, 16px) clamp(6px, 1vw, 14px) 0; }
+.case-top h3 { font-size: clamp(2.2rem, 4.4vw, 3.9rem); }
+.case-top .case-headline { margin-top: 14px; }
+.case-top .case-text { max-width: 48ch; margin: 0; justify-self: end; }
+.exhibit-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: clamp(22px, 2.6vw, 36px); }
+.reel-controls { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+.reel-controls .lensbar { min-width: 0; }
+.reel-toggle { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; transition: transform .35s var(--spring), box-shadow .3s ease; }
+.reel-toggle svg { width: 17px; height: 17px; fill: currentColor; }
+.reel-toggle:hover { transform: scale(1.06); }
+.reel-toggle:active { transform: scale(.94); transition-duration: .12s; }
+/* The phones stand out of the bottom of the case. */
+.reel { margin: 22px 0 -46px; }
+.reel-phones { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 270px); justify-content: space-between; gap: clamp(14px, 1.8vw, 26px); }
+.reel-phone {
+  --bezel: clamp(4px, .45vw, 6px);
+  display: grid;
+  aspect-ratio: 600 / 1304;
+  overflow: hidden;
+  border-radius: 14% / 6.44%;
+  background: #0c0d10;
+  box-shadow: 0 0 0 var(--bezel) #0c0d10, 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, .5), 0 36px 60px -34px rgba(12, 14, 22, .6);
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform .7s var(--spring);
+}
+.reel-phone > * { grid-area: 1 / 1; display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+/* While the reel runs, the phones that wait their turn step back. */
+.reel.is-running .reel-phone:not(.is-current) { transform: scale(.93); }
+.reel.is-running .reel-phone:not(.is-current):hover { transform: scale(.96); }
+
+/* Work without public screens: words only, what it is on one side and what it covers on the other */
+.case--note { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 0 clamp(24px, 5vw, 80px); padding: calc(var(--pane-pad) + clamp(6px, 1vw, 14px)); }
+.case--note .case-info, .case--note .case-actions { grid-column: 1; }
+.exhibit-features { grid-column: 2; grid-row: 1 / span 2; align-self: center; border-top: 1px solid var(--hairline); }
+.exhibit-features li { padding: 14px 0; border-bottom: 1px solid var(--hairline); font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; }
+
+/* A process at work: the simulation itself is styled in AutomationFlow.css */
+.case--flow { padding-bottom: calc(var(--pane-pad) + clamp(2px, .6vw, 8px)); }
+
+.showcase-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: clamp(28px, 4vw, 56px); padding: clamp(22px, 2.8vw, 36px) clamp(22px, 3.2vw, 46px); font-size: clamp(1.5rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -.042em; line-height: 1.08; }
+
+/* The dock floats at the foot of the screen from the first view until the exhibits end. */
+.dock { position: sticky; z-index: 15; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: center; margin-top: clamp(28px, 4vw, 56px); padding-inline: var(--gutter); pointer-events: none; }
+.dock-bar { pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .dock-bar { animation: dock-rise .9s var(--spring) .45s backwards; }
+}
+@keyframes dock-rise {
+  from { transform: translateY(calc(100% + 48px)); }
+}
+
+@media (max-width: 999px) {
+  .showcase-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .showcase-head p { justify-self: start; }
+  .case--site, .case--flip { grid-template-columns: minmax(0, 1fr); }
+  .case--site .case-info, .case--flip .case-info { order: 0; padding: clamp(8px, 1.6vw, 16px) clamp(6px, 1.4vw, 14px) 0; }
+  .case-actions { margin-top: 0; padding-top: 20px; }
+  .case--flip .screen-phone { right: calc(-1 * var(--pane-pad) - 10px); left: auto; }
+  .case-top { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .case-top .case-text { justify-self: start; }
+  .case--note { grid-template-columns: minmax(0, 1fr); }
+  .exhibit-features { grid-column: 1; grid-row: auto; margin-top: clamp(22px, 2.6vw, 34px); }
+  /* Too narrow for every phone: the row is swiped inside the case, each phone stopping in the middle. */
+  .exhibit--app { padding-bottom: 0; }
+  .reel {
+    --phone: min(60vw, 270px);
+    display: flex;
+    margin: 10px calc(-1 * var(--pane-pad)) 0;
+    padding-block: 12px 44px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: 0 0 var(--r-pane) var(--r-pane);
+  }
+  .reel::-webkit-scrollbar { display: none; }
+  /* Room at both ends, so the first and the last phone reach the middle too. */
+  .reel::before, .reel::after { content: ""; flex: none; width: calc(50% - var(--phone) / 2); }
+  .reel-phones { flex: none; grid-auto-columns: var(--phone); justify-content: start; }
+  .reel-phone { scroll-snap-align: center; }
+}
+@media (max-width: 760px) {
+  .exhibit-bar { align-items: stretch; }
+  .view-tabs { --bar-h: 46px; max-width: 100%; }
+  .view-tabs .lensbar-item { padding: 0 14px; font-size: 14px; }
+  /* On a phone the phone capture takes the stage, whole, in the frame the app's phones stand in. */
+  .screen--phone-ready {
+    --bezel: 5px;
+    width: min(70vw, 290px);
+    margin: 10px auto 6px;
+    aspect-ratio: 390 / 844;
+    border-radius: 14% / 6.47%;
+    background: #0c0d10;
+    box-shadow: 0 0 0 var(--bezel) #0c0d10, 0 0 0 calc(var(--bezel) + 1px) rgba(255, 255, 255, .28), 0 34px 60px -34px rgba(12, 14, 22, .75);
+  }
+  .screen-phone { display: none; }
+  .case-actions .btn, .exhibit-links { width: 100%; }
+  .exhibit-links .btn { flex: 1 1 0; }
+  .reel-controls { width: 100%; }
+  .reel-tabs { --bar-h: 46px; }
+  .reel-tabs .lensbar-item { padding: 0 14px; font-size: 14px; }
+  .reel-toggle { width: 46px; height: 46px; }
+  .showcase-next .btn { width: 100%; }
+  .dock-bar { --bar-h: 48px; }
+  .dock-bar .lensbar-item { padding: 0 15px; }
+}
+@media print {
+  .dock, .exhibit-glow { display: none; }
+}

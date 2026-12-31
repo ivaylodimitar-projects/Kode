@@ -1,15 +1,16 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import './Collapse.css'
+import './Fold.css'
 
-type CollapseProps = {
+type FoldProps = {
   open: boolean
   id: string
   labelledBy: string
   children: ReactNode
 }
 
-export function Collapse({ open, id, labelledBy, children }: CollapseProps) {
+/** A panel that opens and closes in height. Closed, it is out of reach of keyboard and screen readers. */
+export function Fold({ open, id, labelledBy, children }: FoldProps) {
   const panelRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
@@ -22,13 +23,13 @@ export function Collapse({ open, id, labelledBy, children }: CollapseProps) {
     <div
       ref={panelRef}
       id={id}
-      className={`collapse${open ? ' is-open' : ''}`}
+      className={`fold${open ? ' is-open' : ''}`}
       role="region"
       aria-labelledby={labelledBy}
       aria-hidden={!open}
       inert={!open}
     >
-      <div className="collapse-content">{children}</div>
+      <div className="fold-content">{children}</div>
     </div>
   )
 }
